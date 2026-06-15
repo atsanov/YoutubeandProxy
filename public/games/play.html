@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゲーム</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #111; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+  .bar { background: #1a1a1a; padding: 8px 15px; display: flex; gap: 10px; align-items: center; }
+  .bar a { color: #cc0000; text-decoration: none; font-size: 13px; }
+  .bar button { padding: 6px 14px; background: #cc0000; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  iframe { flex: 1; border: none; width: 100%; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/games/">← 一覧</a>
+  <button onclick="toggleFS()">全画面</button>
+</div>
+<iframe id="frame" allow="camera;microphone;geolocation;fullscreen"></iframe>
+<script>
+const siteMap = {
+  '1v1': 'https://onev1-lol-jw-1.onrender.com/',
+  'aiothello': '/games/aiothello.html',
+  'drive': '/games/drive.html',
+  'iron': 'https://ironsnout-3.onrender.com/',
+  'monkey': 'https://monkeymart-2.onrender.com/',
+  'paper': '/games/paper.html',
+  'snow': '/games/snow.html',
+  'snowrider': '/games/snowrider.html',
+  'stickman': 'https://stickmanhook-2.onrender.com/',
+  'subway': 'https://subwaysurfers-3.onrender.com/',
+  'vex3': 'https://vex3-2.onrender.com/',
+  'vex4': 'https://vex4-2.onrender.com/',
+  'vex5': 'https://vex5-1.onrender.com/',
+  'vex6': 'https://vex6-1.onrender.com',
+};
+const id = new URLSearchParams(location.search).get('id');
+document.getElementById('frame').src = siteMap[id] || 'about:blank';
+
+function toggleFS() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}
+</script>
+</body>
+</html>

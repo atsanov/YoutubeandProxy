@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゲーム - ТыТВскачать</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0f0f0f; color: #eee; font-family: sans-serif; padding: 20px; }
+  h1 { color: #cc0000; font-size: 22px; margin-bottom: 20px; }
+  .back { color: #cc0000; text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+  .card { background: #1a1a1a; border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; transition: background 0.2s; }
+  .card:hover { background: #2a1a1a; border: 1px solid #cc0000; }
+  .card .icon { font-size: 40px; margin-bottom: 10px; }
+  .card .name { font-size: 15px; font-weight: bold; }
+</style>
+</head>
+<body>
+<a class="back" href="/main">← 戻る</a>
+<h1>🎮 ゲーム</h1>
+<div class="grid">
+  <div class="card" onclick="location.href='/games/play?id=aiothello'"><div class="icon">♟️</div><div class="name">オセロ</div></div>
+  <div class="card" onclick="location.href='/games/play?id=1v1'"><div class="icon">⚔️</div><div class="name">1v1.LOL</div></div>
+  <div class="card" onclick="location.href='/games/play?id=drive'"><div class="icon">🚗</div><div class="name">ドライブ</div></div>
+  <div class="card" onclick="location.href='/games/play?id=iron'"><div class="icon">🐗</div><div class="name">Iron Snout</div></div>
+  <div class="card" onclick="location.href='/games/play?id=monkey'"><div class="icon">🐒</div><div class="name">Monkey Mart</div></div>
+  <div class="card" onclick="location.href='/games/play?id=paper'"><div class="icon">✂️</div><div class="name">Paper</div></div>
+  <div class="card" onclick="location.href='/games/play?id=snow'"><div class="icon">❄️</div><div class="name">Snow</div></div>
+  <div class="card" onclick="location.href='/games/play?id=snowrider'"><div class="icon">🏂</div><div class="name">Snow Rider</div></div>
+  <div class="card" onclick="location.href='/games/play?id=stickman'"><div class="icon">🕹️</div><div class="name">Stickman Hook</div></div>
+  <div class="card" onclick="location.href='/games/play?id=subway'"><div class="icon">🚇</div><div class="name">Subway Surfers</div></div>
+  <div class="card" onclick="location.href='/games/play?id=vex3'"><div class="icon">🏃</div><div class="name">Vex 3</div></div>
+  <div class="card" onclick="location.href='/games/play?id=vex4'"><div class="icon">🏃</div><div class="name">Vex 4</div></div>
+  <div class="card" onclick="location.href='/games/play?id=vex5'"><div class="icon">🏃</div><div class="name">Vex 5</div></div>
+  <div class="card" onclick="location.href='/games/play?id=vex6'"><div class="icon">🏃</div><div class="name">Vex 6</div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sputnik News</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1a1a1a; color: #eee; font-family: 'Times New Roman', serif; min-height: 100vh; overflow-x: hidden; }
+  .header { background: #cc0000; padding: 15px 30px; }
+  .header-title { font-size: 24px; font-weight: bold; color: #fff; letter-spacing: 3px; }
+  .header-sub { font-size: 12px; color: #ffaaaa; }
+  .ticker { background: #000; color: #ffdd00; padding: 8px 20px; font-size: 13px; overflow: hidden; white-space: nowrap; }
+  .ticker-inner { display: inline-block; animation: scroll 40s linear infinite; }
+  @keyframes scroll { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+  .main { display: flex; gap: 0; min-height: calc(100vh - 120px); }
+  .article { flex: 1; padding: 30px; border-right: 1px solid #333; }
+  .article h2 { font-size: 22px; color: #fff; margin-bottom: 12px; line-height: 1.4; border-left: 4px solid #cc0000; padding-left: 12px; }
+  .article .meta { font-size: 12px; color: #888; margin-bottom: 10px; }
+  .article p { font-size: 14px; color: #ccc; line-height: 1.8; }
+  .article img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 4px; margin-bottom: 14px; }
+  .sidebar { width: 300px; padding: 20px; }
+  .sidebar-item { border-bottom: 1px solid #333; padding: 12px 0; }
+  .sidebar-item h3 { font-size: 13px; color: #ddd; line-height: 1.4; cursor: pointer; }
+  .sidebar-item h3:hover { color: #cc0000; }
+  .sidebar-item .meta { font-size: 11px; color: #666; margin-top: 4px; }
+
+  /* 降りてくるバナー */
+  .confirm-bar {
+    position: fixed;
+    top: -120px;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.95);
+    border-bottom: 3px solid #cc0000;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    transition: top 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .confirm-bar.show { top: 0; }
+  .confirm-text { color: #fff; font-size: 16px; }
+  .confirm-text span { color: #ffdd00; font-weight: bold; }
+  .btn-row { display: flex; gap: 12px; }
+  .btn { padding: 10px 24px; border: none; border-radius: 6px; font-size: 15px; cursor: pointer; font-weight: bold; background: #cc0000; color: #fff; transition: background 0.2s; }
+  .btn:hover { background: #990000; }
+</style>
+</head>
+<body>
+
+<div class="confirm-bar" id="confirm-bar">
+  <div class="confirm-text">このサイトを<span>使用しますか？</span></div>
+  <div class="btn-row">
+    <button class="btn" onclick="enter()">はい</button>
+    <button class="btn" onclick="enter()">Yes</button>
+    <button class="btn" onclick="enter()">Да</button>
+  </div>
+</div>
+
+<div class="header">
+  <div class="header-title">SPUTNIK 日本</div>
+  <div class="header-sub">スプートニク国際ニュース</div>
+</div>
+
+<div class="ticker"><span class="ticker-inner" id="ticker">読み込み中...</span></div>
+
+<div class="main">
+  <div class="article" id="main-article">
+    <div style="color:#666;padding:40px;text-align:center;">記事を読み込み中...</div>
+  </div>
+  <div class="sidebar" id="sidebar"></div>
+</div>
+
+<script>
+setTimeout(() => {
+  document.getElementById('confirm-bar').classList.add('show');
+}, 10000);
+
+function enter() {
+  window.location.href = '/main';
+}
+
+async function loadNews() {
+  try {
+    const res = await fetch('/sputnik-rss');
+    const items = await res.json();
+    if (!items.length) return;
+
+    document.getElementById('ticker').textContent = items.map(i => '【' + i.title + '】').join('　　　');
+
+    const main = items[Math.floor(Math.random() * Math.min(5, items.length))];
+    document.getElementById('main-article').innerHTML =
+      (main.img ? '<img src="' + main.img + '">' : '') +
+      '<div class="meta">' + main.date + '</div>' +
+      '<h2>' + main.title + '</h2>' +
+      '<p>' + main.desc + '</p>' +
+      '<p style="margin-top:15px;"><a href="' + main.link + '" target="_blank" style="color:#cc0000;">続きを読む →</a></p>';
+
+    document.getElementById('sidebar').innerHTML = items.slice(0, 8).map(i =>
+      '<div class="sidebar-item"><h3 onclick="window.open(\'' + i.link + '\',\'_blank\')">' + i.title + '</h3><div class="meta">' + i.date + '</div></div>'
+    ).join('');
+  } catch(e) {}
+}
+
+loadNews();
+</script>
+</body>
+</html>
